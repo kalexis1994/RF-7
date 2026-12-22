@@ -151,39 +151,57 @@
     },
     {
       "id": "operators",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 6h10v10h-10ZM2 24h10v10h-10ZM5 16h4v8h-4ZM5 9h4v4h-4ZM15 6h10v10h-10ZM15 24h10v10h-10ZM18 16h4v8h-4ZM18 9h4v4h-4ZM28 6h10v10h-10ZM28 24h10v10h-10ZM31 16h4v8h-4ZM31 9h4v4h-4Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 6h10v10h-10ZM2 24h10v10h-10ZM5 16h4v8h-4ZM5 9h4v4h-4ZM15 6h10v10h-10ZM15 24h10v10h-10ZM18 16h4v8h-4ZM18 9h4v4h-4ZM28 6h10v10h-10ZM28 24h10v10h-10ZM31 16h4v8h-4ZM31 9h4v4h-4Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 4h10v10h-10ZM2 21h10v10h-10ZM4.5 6.5h5v5h-5ZM6 14h2v7h-2ZM15 4h10v10h-10ZM15 21h10v10h-10ZM17.5 6.5h5v5h-5ZM19 14h2v7h-2ZM28 4h10v10h-10ZM28 21h10v10h-10ZM30.5 6.5h5v5h-5ZM32 14h2v7h-2Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 4h10v10h-10ZM2 21h10v10h-10ZM4.5 6.5h5v5h-5ZM6 14h2v7h-2ZM5 24h4v4h-4ZM15 4h10v10h-10ZM15 21h10v10h-10ZM17.5 6.5h5v5h-5ZM19 14h2v7h-2ZM18 24h4v4h-4ZM28 4h10v10h-10ZM28 21h10v10h-10ZM30.5 6.5h5v5h-5ZM32 14h2v7h-2ZM31 24h4v4h-4Z'/><path fill-rule='evenodd' d='M6 31H8V34H32V31H34V36H21V39H19V36H6ZM19 31H21V34H19Z'/><path fill-rule='evenodd' d='M8 0H32V2H8Z'/></svg>"
     },
     {
       "id": "brightness",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M10 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM15 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'/><path fill-rule='evenodd' d='M18 1h4v6h-4ZM18 33h4v6h-4ZM1 18h6v4h-6ZM33 18h6v4h-6Z'/><path fill-rule='evenodd' d='M4 7L7 4L12 9L9 12ZM28 9L33 4L36 7L31 12ZM4 33L9 28L12 31L7 36ZM28 31L31 28L36 33L33 36Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M10 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM15 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'/><path fill-rule='evenodd' d='M18 1h4v6h-4ZM18 33h4v6h-4ZM1 18h6v4h-6ZM33 18h6v4h-6Z'/><path fill-rule='evenodd' d='M4 7L7 4L12 9L9 12ZM28 9L33 4L36 7L31 12ZM4 33L9 28L12 31L7 36ZM28 31L31 28L36 33L33 36Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M9 20a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM12.2 20a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0Z'/><path fill-rule='evenodd' d='M18.5 1H21.5V6H18.5ZM18.5 34H21.5V39H18.5ZM1 18.5H6V21.5H1ZM34 18.5H39V21.5H34ZM5.5 8L8 5.5L11.5 9L9 11.5ZM28.5 9L32 5.5L34.5 8L31 11.5ZM5.5 32L9 28.5L11.5 31L8 34.5ZM28.5 31L31 28.5L34.5 32L32 34.5Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M9 20a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM11.25 20a8.75 8.75 0 1 0 17.5 0a8.75 8.75 0 1 0 -17.5 0ZM15 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'/><path fill-rule='evenodd' d='M18.5 1H21.5V6H18.5ZM18.5 34H21.5V39H18.5ZM1 18.5H6V21.5H1ZM34 18.5H39V21.5H34ZM5.5 8L8 5.5L11.5 9L9 11.5ZM28.5 9L32 5.5L34.5 8L31 11.5ZM5.5 32L9 28.5L11.5 31L8 34.5ZM28.5 31L31 28.5L34.5 32L32 34.5Z'/><path fill-rule='evenodd' d='M24.55 33.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM32.75 25.7a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM32.75 14.3a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM24.55 6.1a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM13.15 6.1a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM4.95 14.3a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM4.95 25.7a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM13.15 33.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z'/></svg>"
     },
     {
       "id": "envelope",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 33L10 4L21 17H31L39 33H34L28 21H19L12 13L6 33Z'/><path fill-rule='evenodd' d='M7 9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM16 19a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM26 19a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 33L10 4L21 17H31L39 33H34L28 21H19L12 13L6 33Z'/><path fill-rule='evenodd' d='M7 9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM16 19a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM26 19a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 33L9.6 6L20.7 18H30.8L39 33H35.8L29.2 20.6H19.4L10.8 11L4 33Z'/><path fill-rule='evenodd' d='M6.85 8.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0ZM16.6 19.3a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0ZM26.6 19.3a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z'/><path fill-rule='evenodd' d='M1 36h38v1.5h-38Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 33L8.4 12L10.6 12.5L3.4 33ZM13.3 10L18.4 15.8L16.7 17.4L11.6 11.6ZM23 18.3H27V20.3H23ZM31 22L33 21L39 33H36.5Z'/><path fill-rule='evenodd' d='M6.75 8.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM8.6 8.5a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM16.5 19.3a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM18.35 19.3a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM26.5 19.3a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM28.35 19.3a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M1 36h38v1.25h-38ZM9.7 14h1.1v3h-1.1ZM9.7 20h1.1v3h-1.1ZM9.7 26h1.1v3h-1.1ZM19.45 25h1.1v2.5h-1.1ZM29.45 25h1.1v2.5h-1.1ZM19.45 30h1.1v2.5h-1.1ZM29.45 30h1.1v2.5h-1.1Z'/></svg>"
     },
     {
       "id": "velocity",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 26h6v9h-6ZM12 19h6v16h-6ZM22 12h6v23h-6ZM32 5h6v30h-6Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 26h6v9h-6ZM12 19h6v16h-6ZM22 12h6v23h-6ZM32 5h6v30h-6Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 26h6v10h-6ZM2 21h6v2.5h-6ZM12 20h6v16h-6ZM12 15h6v2.5h-6ZM22 14h6v22h-6ZM22 9h6v2.5h-6ZM32 8h6v28h-6ZM32 3h6v2.5h-6Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 28h6v9h-6ZM2 24.5h6v1.6h-6ZM2 31h6v1h-6ZM2 34h6v1h-6ZM12 22h6v15h-6ZM12 18.5h6v1.6h-6ZM12 25h6v1h-6ZM12 28h6v1h-6ZM22 16h6v21h-6ZM22 12.5h6v1.6h-6ZM22 19h6v1h-6ZM22 22h6v1h-6ZM32 10h6v27h-6ZM32 6.5h6v1.6h-6ZM32 13h6v1h-6ZM32 16h6v1h-6Z'/></svg>"
     },
     {
       "id": "sine",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 18C7 0 15 0 22 18C27 33 31 33 39 14V22C33 40 24 40 18 22C12 6 8 7 1 26Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 18C7 0 15 0 22 18C27 33 31 33 39 14V22C33 40 24 40 18 22C12 6 8 7 1 26Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 16C8 0 15 4 21.8 19C27.4 33 33 33 39 15V24C32 40 24 36 18.2 21C12.6 7 7 7 1 25Z'/><path fill-rule='evenodd' d='M7 19h6v2h-6ZM27 19h6v2h-6Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 17C7 2 14 2 21.2 19.5C27.4 35 33 33 39 16V23C32 38 25 38 18.8 20.5C12.6 5 7 7 1 24Z'/><path fill-rule='evenodd' d='M5 19.4h2v1.2h-2ZM25 19.4h2v1.2h-2ZM9 19.4h2v1.2h-2ZM29 19.4h2v1.2h-2ZM13 19.4h2v1.2h-2ZM33 19.4h2v1.2h-2Z'/><path fill-rule='evenodd' d='M19.4 2h1.2v2h-1.2ZM19.4 28h1.2v2h-1.2ZM19.4 6h1.2v2h-1.2ZM19.4 32h1.2v2h-1.2ZM19.4 10h1.2v2h-1.2ZM19.4 36h1.2v2h-1.2Z'/></svg>"
     },
     {
       "id": "mode",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 8h38v24h-38ZM6 8h4v14h-4ZM7 22h2v10h-2ZM13 8h4v14h-4ZM14 22h2v10h-2ZM23 8h4v14h-4ZM24 22h2v10h-2ZM30 8h4v14h-4ZM31 22h2v10h-2Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 8h38v24h-38ZM6 8h4v14h-4ZM7 22h2v10h-2ZM13 8h4v14h-4ZM14 22h2v10h-2ZM23 8h4v14h-4ZM24 22h2v10h-2ZM30 8h4v14h-4ZM31 22h2v10h-2Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 10H39V33H1ZM6 10h3v13h-3ZM11 10h3v13h-3ZM22 10h3v13h-3ZM27 10h3v13h-3ZM32 10h3v13h-3ZM7 23h1v10h-1ZM12 23h1v10h-1ZM17.5 10h1v23h-1ZM23 23h1v10h-1ZM28 23h1v10h-1ZM33 23h1v10h-1Z'/><path fill-rule='evenodd' d='M1 5h38v3h-38Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 10H39V33H1ZM6 10h3v13h-3ZM11 10h3v13h-3ZM22 10h3v13h-3ZM27 10h3v13h-3ZM32 10h3v13h-3ZM7 23h1v10h-1ZM12 23h1v10h-1ZM17.5 10h1v23h-1ZM23 23h1v10h-1ZM28 23h1v10h-1ZM33 23h1v10h-1ZM18.8 25h3.1v6h-3.1Z'/><path fill-rule='evenodd' d='M1 3H39V9H1ZM3 5h2v2h-2ZM7 5h2v2h-2ZM11 5h2v2h-2ZM15 5h2v2h-2ZM27 5h9v2h-9Z'/></svg>"
     },
     {
       "id": "wheel",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M8 1H24V39H8ZM11 15H21V18H11ZM11 22H21V25H11Z M27 11L32 4L37 11H34V29H37L32 36L27 29H30V11Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M8 1H24V39H8ZM11 15H21V18H11ZM11 22H21V25H11Z M27 11L32 4L37 11H34V29H37L32 36L27 29H30V11Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M6 5Q6 1 10 1H19Q23 1 23 5V35Q23 39 19 39H10Q6 39 6 35ZM10 6h9v2h-9ZM10 32h9v2h-9ZM8 16h13v3h-13ZM8 21h13v3h-13Z'/><path fill-rule='evenodd' d='M26 10L32 3L38 10H33.5V30H38L32 37L26 30H30.5V10Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M6 5Q6 1 10 1H19Q23 1 23 5V35Q23 39 19 39H10Q6 39 6 35ZM10 5h9v1.3h-9ZM10 27.7h9v1.3h-9ZM10 8h9v1.3h-9ZM10 30.7h9v1.3h-9ZM10 11h9v1.3h-9ZM10 33.7h9v1.3h-9ZM8 16h13v8h-13Z'/><path fill-rule='evenodd' d='M9 18.8h11v2.4h-11Z'/><path fill-rule='evenodd' d='M26 10L32 3L38 10H33.5V30H38L32 37L26 30H30.5V10Z'/></svg>"
     },
     {
       "id": "output",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 14H10L20 5V35L10 26H2ZM24 13Q31 20 24 27L27 30Q37 20 27 10ZM30 7Q38 20 30 33L33 36Q41 20 33 4Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 14H10L20 5V35L10 26H2ZM24 13Q31 20 24 27L27 30Q37 20 27 10ZM30 7Q38 20 30 33L33 36Q41 20 33 4Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 14H9L20 5V35L9 26H1ZM11 16L17 11V29L11 24Z'/><path fill-rule='evenodd' d='M24 13Q30 20 24 27L26.3 29.2Q34.4 20 26.3 10.8ZM30 7Q41.5 20 30 33L32.3 35.3Q46.5 20 32.3 4.7Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 14H9L20 5V35L9 26H1ZM10 16L17.5 10V30L10 24ZM3.5 17H7V23H3.5Z'/><path fill-rule='evenodd' d='M23 16Q26 20 23 24L24.7 25.6Q29.5 20 24.7 14.4ZM27 11Q34.5 20 27 29L28.8 30.7Q38 20 28.8 9.3ZM31 6.5Q43 20 31 33.5L32.8 35Q46.7 20 32.8 5Z'/></svg>"
     },
     {
       "id": "glide",
-      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 29H10Q15 29 17 19T30 6H39V11H30Q25 11 22 21T10 34H1Z'/><path fill-rule='evenodd' d='M1 31a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM31 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>"
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 29H10Q15 29 17 19T30 6H39V11H30Q25 11 22 21T10 34H1Z'/><path fill-rule='evenodd' d='M1 31a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM31 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 30H10Q15 30 18.4 19.5T30 7H38V10H30Q25 10 21.6 20.5T10 33H2Z'/><path fill-rule='evenodd' d='M1.5 31.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM31.5 8.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M9 30.5H12Q16 30.5 19 19Q22 7.5 28 7.5H31V9.5H28Q24 9.5 21 20Q18 32.5 12 32.5H9Z'/><path fill-rule='evenodd' d='M1 31.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM3 31.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM30 8.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM32 8.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z'/><path fill-rule='evenodd' d='M4 8h2v1.4h-2ZM22 31h2v1.4h-2ZM8 8h2v1.4h-2ZM26 31h2v1.4h-2ZM12 8h2v1.4h-2ZM30 31h2v1.4h-2ZM16 8h2v1.4h-2ZM34 31h2v1.4h-2Z'/></svg>"
     }
   ],
   "pages": [

@@ -8,6 +8,22 @@ fn interface() -> Value {
 }
 
 #[test]
+fn all_small_symbols_have_three_distinct_optical_drawings() {
+    let ui = interface();
+    for symbol in ui["symbols"].as_array().unwrap() {
+        let mut drawings = BTreeSet::new();
+        for size in ["small", "medium", "large"] {
+            let id = &symbol["id"];
+            let svg = symbol[size]
+                .as_str()
+                .unwrap_or_else(|| panic!("{id} lacks {size}"));
+            assert!(svg.starts_with("<svg ") && svg.ends_with("</svg>"));
+            assert!(drawings.insert(svg), "{id} repeats its {size} drawing");
+        }
+    }
+}
+
+#[test]
 fn cards_match_the_factory_slots_without_claiming_cartridge_or_user_programs() {
     let ui = interface();
     let cards = ui["programs"]["items"].as_array().unwrap();
