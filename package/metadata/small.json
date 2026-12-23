@@ -1,6 +1,72 @@
 {
   "schema_version": 2,
   "plugin_id": "org.rackforge.rf7",
+  "actions": [
+    { "id": "op-1", "label": "Operator 1", "parameter": "operator_1", "color": "cyan" },
+    { "id": "op-2", "label": "Operator 2", "parameter": "operator_2", "color": "cyan" },
+    { "id": "op-3", "label": "Operator 3", "parameter": "operator_3", "color": "cyan" },
+    { "id": "op-4", "label": "Operator 4", "parameter": "operator_4", "color": "cyan" },
+    { "id": "op-5", "label": "Operator 5", "parameter": "operator_5", "color": "cyan" },
+    { "id": "op-6", "label": "Operator 6", "parameter": "operator_6", "color": "cyan" },
+    { "id": "mono", "label": "Mono", "parameter": "voice_mode", "choice": 1, "alternate": 0, "color": "amber" },
+    {
+      "id": "wheel", "label": "Wheel", "parameter": "wheel_target",
+      "cycle": [
+        { "choice": 0, "color": "blue" }, { "choice": 1, "color": "green" },
+        { "choice": 2, "color": "violet" }, { "choice": 3, "color": "amber" }
+      ]
+    },
+    { "id": "glide", "label": "Glide", "parameter": "portamento_time", "value": 50, "off_value": 0, "color": "green" },
+    {
+      "id": "foot", "label": "Foot", "parameter": "foot_target",
+      "cycle": [
+        { "choice": 0, "color": "blue" }, { "choice": 1, "color": "green" },
+        { "choice": 2, "color": "violet" }, { "choice": 3, "color": "amber" }
+      ]
+    },
+    { "id": "oct-down", "label": "Oct Down", "parameter": "transpose", "value": -12, "color": "blue" },
+    { "id": "oct-reset", "label": "Oct Reset", "parameter": "transpose", "value": 0, "color": "green" },
+    { "id": "oct-up", "label": "Oct Up", "parameter": "transpose", "value": 12, "color": "violet" },
+    {
+      "id": "bend", "label": "Bend", "parameter": "bend_range", "color": "amber",
+      "cycle": [
+        { "value": 2, "color": "blue" }, { "value": 7, "color": "violet" }, { "value": 12, "color": "red" }
+      ]
+    },
+    {
+      "id": "envelope", "label": "Env Time", "parameter": "envelope_time", "color": "cyan",
+      "cycle": [
+        { "value": 0.5, "color": "blue" }, { "value": 1, "color": "green" }, { "value": 2, "color": "amber" }
+      ]
+    },
+    {
+      "id": "brightness", "label": "Brightness", "parameter": "brightness", "color": "cyan",
+      "cycle": [
+        { "value": 0.6, "color": "blue" }, { "value": 1, "color": "green" }, { "value": 1.4, "color": "amber" }
+      ]
+    },
+    {
+      "id": "velocity", "label": "Velocity", "parameter": "velocity_depth", "color": "cyan",
+      "cycle": [
+        { "value": 0.5, "color": "blue" }, { "value": 1, "color": "green" }, { "value": 1.5, "color": "amber" }
+      ]
+    },
+    { "id": "lfo", "label": "LFO Depth", "parameter": "lfo_depth", "value": 0.3, "off_value": 0, "color": "violet" },
+    {
+      "id": "pressure", "label": "Pressure", "parameter": "aftertouch_target",
+      "cycle": [
+        { "choice": 0, "color": "blue" }, { "choice": 1, "color": "green" },
+        { "choice": 2, "color": "violet" }, { "choice": 3, "color": "amber" }
+      ]
+    },
+    {
+      "id": "breath", "label": "Breath", "parameter": "breath_target",
+      "cycle": [
+        { "choice": 0, "color": "blue" }, { "choice": 1, "color": "green" },
+        { "choice": 2, "color": "violet" }, { "choice": 3, "color": "amber" }
+      ]
+    }
+  ],
   "home": {
     "layout": "dashboard",
     "components": [
