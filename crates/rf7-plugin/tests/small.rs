@@ -56,19 +56,52 @@ fn cards_match_the_factory_slots_without_claiming_cartridge_or_user_programs() {
 }
 
 #[test]
+fn algorithm_readback_matches_every_factory_voice_and_rejects_writes() {
+    use rackforge_plugin_sdk::ParallelProcessor;
+    use rf7_plugin::parameters::{ALGORITHM, FEEDBACK};
+    let mut plugin = Rf7Processor::default();
+    assert!(plugin.prepare(48000., 128, 0, 2));
+    for (index, voice) in rf7_voice::factory_library().voices().iter().enumerate() {
+        assert!(plugin.load_preset(&format!("program-{:03}", index + 1)));
+        assert_eq!(
+            plugin.get_parameter(ALGORITHM),
+            Some(f64::from(voice.algorithm) + 1.)
+        );
+        assert_eq!(
+            plugin.get_parameter(FEEDBACK),
+            Some(f64::from(voice.feedback))
+        );
+    }
+    assert!(!plugin.set_parameter(ALGORITHM, 1.));
+    assert!(!plugin.set_parameter(FEEDBACK, 0.));
+}
+
+#[test]
 fn dashboard_switches_and_shortcuts_use_the_published_controls() {
     let ui = interface();
     let schema: Value =
         serde_json::from_str(include_str!("../../../package/metadata/parameters.json")).unwrap();
     let parameters = schema["parameters"].as_array().unwrap();
-    let switches = &ui["home"]["components"][1];
-    assert_eq!(switches["type"], "switch_bank");
+    let fm = &ui["home"]["sections"][0];
+    assert_eq!(fm["diagram"], "fm");
+    let routes = fm["fm"]["routes"].as_array().unwrap();
+    assert_eq!(routes.len(), rf7_dsp::ALGORITHMS.len());
+    for (route, dsp) in routes.iter().zip(rf7_dsp::ALGORITHMS) {
+        assert_eq!(route["modulators"], serde_json::json!(dsp.modulators));
+        assert_eq!(route["feedback"], serde_json::json!(dsp.feedback));
+        let sources = dsp
+            .modulators
+            .iter()
+            .fold(0_u8, |mask, source| mask | source);
+        assert_eq!(!sources & 63, dsp.carriers);
+    }
     let operators: Vec<_> = parameters
         .iter()
-        .filter(|p| p["page"] == switches["page"])
+        .filter(|p| p["page"] == "operators")
         .collect();
     assert_eq!(operators.len(), rf7_voice::OPERATORS);
-    for operator in operators {
+    for (index, operator) in operators.into_iter().enumerate() {
+        assert_eq!(fm["controls"][index]["parameter"], operator["id"]);
         assert_eq!(operator["kind"]["type"], "boolean");
         assert_eq!(
             operator["id"],

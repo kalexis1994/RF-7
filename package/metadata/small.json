@@ -67,12 +67,94 @@
       ]
     }
   ],
+  "live_parameters": ["algorithm", "feedback"],
   "home": {
-    "layout": "dashboard",
-    "components": [
-      { "type": "program" },
-      { "type": "switch_bank", "page": "operators", "label": "Ops" },
-      { "type": "indicator", "label": "Brt", "parameter": "brightness" }
+    "layout": "instrument",
+    "sections": [
+      {"title": "FM", "diagram": "fm", "fm": {
+        "algorithm": "algorithm", "feedback": "feedback",
+        "routes": [
+          {"modulators": [2, 0, 8, 16, 32, 0], "feedback": [5, 5]},
+          {"modulators": [2, 0, 8, 16, 32, 0], "feedback": [1, 1]},
+          {"modulators": [2, 4, 0, 16, 32, 0], "feedback": [5, 5]},
+          {"modulators": [2, 4, 0, 16, 32, 0], "feedback": [3, 5]},
+          {"modulators": [2, 0, 8, 0, 32, 0], "feedback": [5, 5]},
+          {"modulators": [2, 0, 8, 0, 32, 0], "feedback": [4, 5]},
+          {"modulators": [2, 0, 24, 0, 32, 0], "feedback": [5, 5]},
+          {"modulators": [2, 0, 24, 0, 32, 0], "feedback": [3, 3]},
+          {"modulators": [2, 0, 24, 0, 32, 0], "feedback": [1, 1]},
+          {"modulators": [2, 4, 0, 48, 0, 0], "feedback": [2, 2]},
+          {"modulators": [2, 4, 0, 48, 0, 0], "feedback": [5, 5]},
+          {"modulators": [2, 0, 56, 0, 0, 0], "feedback": [1, 1]},
+          {"modulators": [2, 0, 56, 0, 0, 0], "feedback": [5, 5]},
+          {"modulators": [2, 0, 8, 48, 0, 0], "feedback": [5, 5]},
+          {"modulators": [2, 0, 8, 48, 0, 0], "feedback": [1, 1]},
+          {"modulators": [22, 0, 8, 0, 32, 0], "feedback": [5, 5]},
+          {"modulators": [22, 0, 8, 0, 32, 0], "feedback": [1, 1]},
+          {"modulators": [14, 0, 0, 16, 32, 0], "feedback": [2, 2]},
+          {"modulators": [2, 4, 0, 32, 32, 0], "feedback": [5, 5]},
+          {"modulators": [4, 4, 0, 48, 0, 0], "feedback": [2, 2]},
+          {"modulators": [4, 4, 0, 32, 32, 0], "feedback": [2, 2]},
+          {"modulators": [2, 0, 32, 32, 32, 0], "feedback": [5, 5]},
+          {"modulators": [0, 4, 0, 32, 32, 0], "feedback": [5, 5]},
+          {"modulators": [0, 0, 32, 32, 32, 0], "feedback": [5, 5]},
+          {"modulators": [0, 0, 0, 32, 32, 0], "feedback": [5, 5]},
+          {"modulators": [0, 4, 0, 48, 0, 0], "feedback": [5, 5]},
+          {"modulators": [0, 4, 0, 48, 0, 0], "feedback": [2, 2]},
+          {"modulators": [2, 0, 8, 16, 0, 0], "feedback": [4, 4]},
+          {"modulators": [0, 0, 8, 0, 32, 0], "feedback": [5, 5]},
+          {"modulators": [0, 0, 8, 16, 0, 0], "feedback": [4, 4]},
+          {"modulators": [0, 0, 0, 0, 32, 0], "feedback": [5, 5]},
+          {"modulators": [0, 0, 0, 0, 0, 0], "feedback": [5, 5]}
+        ]
+      }, "controls": [
+        {"parameter": "operator_1", "label": "OP1"},
+        {"parameter": "operator_2", "label": "OP2"},
+        {"parameter": "operator_3", "label": "OP3"},
+        {"parameter": "operator_4", "label": "OP4"},
+        {"parameter": "operator_5", "label": "OP5"},
+        {"parameter": "operator_6", "label": "OP6"}
+      ]},
+      {"title": "Voice", "diagram": "illustrated", "controls": [
+        {"parameter": "brightness", "label": "Bright"},
+        {"parameter": "envelope_time", "label": "Env"},
+        {"parameter": "velocity_depth", "label": "Velocity"}
+      ]},
+      {"title": "LFO", "diagram": "illustrated", "controls": [
+        {"parameter": "lfo_rate", "label": "Rate"},
+        {"parameter": "lfo_depth", "label": "Depth"},
+        {"parameter": "lfo_delay", "label": "Delay"}
+      ]},
+      {"title": "Play", "diagram": "illustrated", "controls": [
+        {"parameter": "voice_mode", "label": "Mode"},
+        {"parameter": "portamento_time", "label": "Glide"},
+        {"parameter": "gain", "label": "Gain"}
+      ]},
+      {"title": "Pitch", "diagram": "illustrated", "controls": [
+        {"parameter": "bend_range", "label": "Bend"},
+        {"parameter": "master_tune", "label": "Tune"},
+        {"parameter": "transpose", "label": "Shift"}
+      ]},
+      {"title": "Wheel", "diagram": "illustrated", "controls": [
+        {"parameter": "wheel_target", "label": "Target"},
+        {"parameter": "wheel_range", "label": "Amount"},
+        {"parameter": "bend_range", "label": "Bend"}
+      ]},
+      {"title": "Touch", "diagram": "illustrated", "controls": [
+        {"parameter": "aftertouch_target", "label": "Target"},
+        {"parameter": "aftertouch_range", "label": "Amount"},
+        {"parameter": "velocity_depth", "label": "Velocity"}
+      ]},
+      {"title": "Breath", "diagram": "illustrated", "controls": [
+        {"parameter": "breath_target", "label": "Target"},
+        {"parameter": "breath_range", "label": "Amount"},
+        {"parameter": "brightness", "label": "Bright"}
+      ]},
+      {"title": "Pedal", "diagram": "illustrated", "controls": [
+        {"parameter": "foot_target", "label": "Target"},
+        {"parameter": "foot_range", "label": "Amount"},
+        {"parameter": "portamento_time", "label": "Glide"}
+      ]}
     ]
   },
   "menu": {
@@ -137,6 +219,24 @@
     ]
   },
   "symbols": [
+    {
+      "id": "pitch",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M8 4H13V19Q13 26 20 26Q27 26 27 19V4H32V19Q32 29 22 31V38H18V31Q8 29 8 19Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M8 4H13V19Q13 26 20 26Q27 26 27 19V4H32V19Q32 29 22 31V38H18V31Q8 29 8 19ZM2 6H5V17H2ZM35 6H38V17H35Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M8 4H13V19Q13 26 20 26Q27 26 27 19V4H32V19Q32 29 22 31V38H18V31Q8 29 8 19ZM2 6H5V17H2ZM35 6H38V17H35ZM16 8H18V14H16ZM22 8H24V14H22Z'/></svg>"
+    },
+    {
+      "id": "air",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M3 11H18C24 11 22 3 17 8L14 6C22 -3 32 14 19 15H3ZM1 18H30C37 18 34 9 29 14L26 11C36 1 45 21 31 22H1ZM5 25H22C36 25 27 44 17 35L20 32C25 36 29 29 22 29H5Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M3 11H18C24 11 22 3 17 8L14 6C22 -3 32 14 19 15H3ZM1 18H30C37 18 34 9 29 14L26 11C36 1 45 21 31 22H1ZM5 25H22C36 25 27 44 17 35L20 32C25 36 29 29 22 29H5ZM7 32H14V34H7Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M3 11H18C24 11 22 3 17 8L14 6C22 -3 32 14 19 15H3ZM1 18H30C37 18 34 9 29 14L26 11C36 1 45 21 31 22H1ZM5 25H22C36 25 27 44 17 35L20 32C25 36 29 29 22 29H5ZM7 32H14V34H7ZM2 5H11V7H2ZM31 26H38V28H31Z'/></svg>"
+    },
+    {
+      "id": "pedal",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 33V29H6L11 22L34 15L38 29V33ZM3 21L1 16L32 6L34 11ZM26 25A3 3 0 1 0 32 25A3 3 0 1 0 26 25Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 33V29H6L11 22L34 15L38 29V33ZM3 21L1 16L32 6L34 11ZM26 25A3 3 0 1 0 32 25A3 3 0 1 0 26 25ZM8 35H14V37H8ZM29 35H35V37H29ZM12 26L22 23V25L12 28Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 33V29H6L11 22L34 15L38 29V33ZM3 21L1 16L32 6L34 11ZM26 25A3 3 0 1 0 32 25A3 3 0 1 0 26 25ZM8 35H14V37H8ZM29 35H35V37H29ZM12 26L22 23V25L12 28ZM4 12L6 11L7 13L5 14ZM10 10L12 9L13 11L11 12ZM16 8L18 7L19 9L17 10Z'/></svg>"
+    },
     {
       "id": "tines",
       "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M4 2H10V18Q10 24 17 24Q24 24 24 18V2H30V18Q30 27 20 29V38H14V29Q4 27 4 18Z'/><path fill-rule='evenodd' d='M17 5q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z'/></svg>",
@@ -288,19 +388,19 @@
       "accent": "cyan",
       "illustration": "@mode",
       "controls": [
-        { "parameter": "bend_range", "label": "Bend", "widget": "knob" },
+        { "parameter": "bend_range", "label": "Bend", "frames": [ "@pitch" ], "widget": "knob" },
         { "parameter": "master_tune", "label": "Tune", "widget": "knob", "decimals": 1 },
         { "parameter": "transpose", "label": "Transpose", "widget": "fader" },
         { "parameter": "wheel_range", "label": "Wheel Amt", "frames": [ "@wheel" ], "widget": "fader", "format": "percent" },
         { "parameter": "wheel_target", "label": "Wheel Dest", "frames": [ "@wheel" ] },
         { "parameter": "aftertouch_range", "label": "Touch Amt", "widget": "fader", "format": "percent" },
-        { "parameter": "aftertouch_target", "label": "Touch Dest" },
-        { "parameter": "voice_mode", "label": "Voice Mode" },
+        { "parameter": "aftertouch_target", "label": "Touch Dest", "frames": [ "@velocity" ] },
+        { "parameter": "voice_mode", "label": "Voice Mode", "frames": [ "@mode" ] },
         { "parameter": "portamento_time", "label": "Glide", "frames": [ "@glide" ], "widget": "knob" },
         { "parameter": "breath_range", "label": "Breath Amt", "widget": "fader", "format": "percent" },
-        { "parameter": "breath_target", "label": "Breath Dest" },
+        { "parameter": "breath_target", "label": "Breath Dest", "frames": [ "@air" ] },
         { "parameter": "foot_range", "label": "Foot Amt", "widget": "fader", "format": "percent" },
-        { "parameter": "foot_target", "label": "Foot Dest" }
+        { "parameter": "foot_target", "label": "Foot Dest", "frames": [ "@pedal" ] }
       ]
     },
     {
@@ -310,9 +410,11 @@
       "accent": "gold",
       "illustration": "@brightness",
       "controls": [
-        { "parameter": "brightness", "label": "Brightness", "widget": "knob", "decimals": 2 },
+        { "parameter": "brightness", "label": "Brightness", "frames": [ "@brightness" ], "widget": "knob", "decimals": 2 },
         { "parameter": "envelope_time", "label": "Env Time", "frames": [ "@envelope" ], "widget": "knob", "decimals": 2 },
-        { "parameter": "velocity_depth", "label": "Velocity", "frames": [ "@velocity" ], "widget": "fader", "decimals": 2 }
+        { "parameter": "velocity_depth", "label": "Velocity", "frames": [ "@velocity" ], "widget": "fader", "decimals": 2 },
+        { "parameter": "algorithm", "label": "Algorithm" },
+        { "parameter": "feedback", "label": "Feedback" }
       ]
     },
     {
@@ -322,7 +424,7 @@
       "accent": "green",
       "illustration": "@sine",
       "controls": [
-        { "parameter": "lfo_rate", "label": "Rate", "widget": "knob", "decimals": 2 },
+        { "parameter": "lfo_rate", "label": "Rate", "frames": [ "@sine" ], "widget": "knob", "decimals": 2 },
         { "parameter": "lfo_depth", "label": "Depth", "widget": "fader", "format": "percent" },
         { "parameter": "lfo_delay", "label": "Delay", "widget": "knob", "decimals": 2 }
       ]

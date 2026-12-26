@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 use std::{
     error::Error,
     fs::{self, File, OpenOptions},
-    io::Write,
+    io::{Read, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
     thread,
@@ -91,23 +91,18 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         .join("target/release")
         .join(format!("rackforge-store{}", std::env::consts::EXE_SUFFIX));
     let store_root = library.join("plugin-store");
-    // Same-version replacement is restricted to our marked development library.
     checked(
         Command::new(&store)
             .arg("install-local")
             .arg(&archive)
-            .arg(&store_root)
-            .arg("--replace"),
+            .arg(&store_root),
     )?;
     checked(Command::new(&store).arg("enable").arg(ID).arg(&store_root))?;
     let installed = store_root
         .join("packages")
         .join(ID)
         .join(env!("CARGO_PKG_VERSION"));
-    verify_install(
-        &installed,
-        &root.join("target/wasm32-unknown-unknown/release/rf7_plugin.wasm"),
-    )?;
+    verify_install(&installed, &archive)?;
     super::web_ui::verify_install(&installed, &root.join("package"))?;
     prepare_session(&library, &run_dir)?;
     copy_initial_audio_settings(&library)?;
@@ -263,13 +258,19 @@ fn ensure_no_newer_version(library: &Path) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn verify_install(installed: &Path, component: &Path) -> Result<(), Box<dyn Error>> {
+fn verify_install(installed: &Path, archive: &Path) -> Result<(), Box<dyn Error>> {
     let runtime: Value =
         serde_json::from_slice(&fs::read(installed.join("metadata/runtime.json"))?)?;
     if runtime["version"] != env!("CARGO_PKG_VERSION") {
         return Err("installed metadata version does not match the laboratory version".into());
     }
-    if fs::read(installed.join("component.wasm"))? != fs::read(component)? {
+    // The packager optimizes WASM, so compare against the final archive.
+    let mut package = zip::ZipArchive::new(File::open(archive)?)?;
+    let mut component = Vec::new();
+    package
+        .by_name("component.wasm")?
+        .read_to_end(&mut component)?;
+    if fs::read(installed.join("component.wasm"))? != component {
         return Err("installed WASM differs from the freshly built component".into());
     }
     Ok(())
@@ -401,10 +402,14 @@ mod tests {
         )
         .unwrap();
         fs::write(installed.join("component.wasm"), b"old").unwrap();
-        fs::write(path.join("current.wasm"), b"new").unwrap();
-        assert!(verify_install(&installed, &path.join("current.wasm")).is_err());
+        let mut zip = zip::ZipWriter::new(File::create(path.join("current.rfplugin")).unwrap());
+        zip.start_file("component.wasm", zip::write::SimpleFileOptions::default())
+            .unwrap();
+        zip.write_all(b"new").unwrap();
+        zip.finish().unwrap();
+        assert!(verify_install(&installed, &path.join("current.rfplugin")).is_err());
         fs::write(installed.join("component.wasm"), b"new").unwrap();
-        verify_install(&installed, &path.join("current.wasm")).unwrap();
+        verify_install(&installed, &path.join("current.rfplugin")).unwrap();
         fs::remove_dir_all(path).unwrap();
     }
 

@@ -25,9 +25,19 @@ fn the_schema_declares_exactly_the_parameters_the_plugin_answers_to() {
         .expect("parameters must be an array");
     assert_eq!(
         declared.len(),
-        parameters::COUNT,
+        parameters::COUNT + 2,
         "the package and the plugin disagree about how many parameters exist"
     );
+
+    for (index, name) in [
+        (parameters::ALGORITHM, "algorithm"),
+        (parameters::FEEDBACK, "feedback"),
+    ] {
+        let entry = &declared[index as usize];
+        assert_eq!(entry["id"], name);
+        assert_eq!(entry["index"], index);
+        assert_eq!(entry["flags"]["read_only"], true);
+    }
 
     for (index, parameter) in parameters::PARAMETERS.iter().enumerate() {
         let entry = &declared[index];
@@ -197,23 +207,12 @@ fn every_parameter_names_a_page_the_schema_declares() {
 }
 
 #[test]
-fn every_parameter_is_automatable_and_writable() {
-    // A read-only or non-automatable control here would be a mistake rather
-    // than a decision: every one is something a player or a sequencer moves.
+fn only_performance_controls_are_automatable_and_writable() {
     for parameter in schema()["parameters"].as_array().expect("an array") {
         let flags = &parameter["flags"];
-        assert_eq!(
-            flags["automatable"].as_bool(),
-            Some(true),
-            "{}",
-            parameter["id"]
-        );
-        assert_eq!(
-            flags["read_only"].as_bool(),
-            Some(false),
-            "{}",
-            parameter["id"]
-        );
+        let read_only = matches!(parameter["id"].as_str(), Some("algorithm" | "feedback"));
+        assert_eq!(flags["automatable"], !read_only);
+        assert_eq!(flags["read_only"], read_only);
     }
 }
 

@@ -181,7 +181,7 @@ fn a_wrong_length_status_byte_is_refused() {
 #[test]
 fn every_declared_parameter_is_readable_writable_and_bounded() {
     let mut processor = prepared();
-    assert_eq!(processor.get_parameter(PARAMETER_COUNT as u32), None);
+    assert_eq!(processor.get_parameter(parameters::FEEDBACK + 1), None);
     assert_eq!(processor.get_parameter(u32::MAX), None);
     assert!(!processor.set_parameter(PARAMETER_COUNT as u32, 0.0));
 

@@ -10,6 +10,7 @@ rf7-dsp.workspace = true
 rf7-analysis.workspace = true
 rf7-voice.workspace = true
 serde_json.workspace = true
+zip = { version = "8.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [lints]
 workspace = true

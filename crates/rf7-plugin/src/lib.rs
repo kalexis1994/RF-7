@@ -88,7 +88,7 @@ pub struct Rf7Processor {
     /// than a library slot. `program` keeps the last library selection so a
     /// program change lands where it did before.
     selected_custom: Option<String>,
-    /// One entry per declared parameter, always in its declared range.
+    /// Stored controls only. Voice readbacks are derived from the current patch.
     values: [f64; PARAMETER_COUNT],
     /// A cartridge arriving in pieces on the control thread, and the bay it
     /// is going into.
@@ -427,7 +427,22 @@ impl ParallelProcessor for Rf7Processor {
     }
 
     fn get_parameter(&self, index: u32) -> Option<f64> {
-        self.values.get(index as usize).copied()
+        if let Some(value) = self.values.get(index as usize) {
+            return Some(*value);
+        }
+        // Read the actual patch, including live previews and MIDI program changes.
+        let voice = if let Some(engine) = &self.engine {
+            engine.patch()
+        } else if let Some(id) = &self.selected_custom {
+            &self.custom.find(id)?.voice
+        } else {
+            self.library.voice(self.program)?
+        };
+        match index {
+            parameters::ALGORITHM => Some(f64::from(voice.algorithm) + 1.0),
+            parameters::FEEDBACK => Some(f64::from(voice.feedback)),
+            _ => None,
+        }
     }
 
     fn reset(&mut self) {
@@ -761,6 +776,7 @@ impl ParallelProcessor for Rf7Processor {
         payload: &[u8],
         context: &UnitContext<'_>,
         output: &mut [f32],
+        _report: &mut [u8],
     ) {
         let frames = (context.frames as usize).min(MAX_BLOCK_FRAMES);
         let channels = context.output_channels as usize;

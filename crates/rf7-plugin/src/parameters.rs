@@ -17,6 +17,10 @@ use rf7_dsp::{
     VELOCITY_DEPTH_MAX, VoiceMode,
 };
 
+// These read-only indices are outside the serialized control array.
+pub const ALGORITHM: u32 = 26;
+pub const FEEDBACK: u32 = 27;
+
 pub const GAIN: u32 = 0;
 pub const BEND_RANGE: u32 = 1;
 pub const MASTER_TUNE: u32 = 2;

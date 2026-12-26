@@ -135,9 +135,10 @@ impl Host {
                 payload,
                 &context,
                 &mut self.mix[unit * SLOT_SAMPLES..][..samples],
+                &mut [],
             );
         }
-        let mix = UnitMix::new(&self.mix, SLOT_SAMPLES, &self.plan, count, samples);
+        let mix = UnitMix::new(&self.mix, SLOT_SAMPLES, &self.plan, count, samples, &[], 0);
         self.processor
             .end_block(&mix, output, frames, output_channels);
     }
