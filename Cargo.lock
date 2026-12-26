@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "rf7-analysis"
-version = "0.5.6"
+version = "0.5.7"
 dependencies = [
  "rf7-dsp",
  "rf7-voice",
@@ -193,14 +193,14 @@ dependencies = [
 
 [[package]]
 name = "rf7-dsp"
-version = "0.5.6"
+version = "0.5.7"
 dependencies = [
  "rf7-voice",
 ]
 
 [[package]]
 name = "rf7-lab"
-version = "0.5.6"
+version = "0.5.7"
 dependencies = [
  "rf7-analysis",
  "rf7-dsp",
@@ -211,7 +211,7 @@ dependencies = [
 
 [[package]]
 name = "rf7-plugin"
-version = "0.5.6"
+version = "0.5.7"
 dependencies = [
  "rackforge-plugin-api",
  "rackforge-plugin-sdk",
@@ -224,7 +224,7 @@ dependencies = [
 
 [[package]]
 name = "rf7-ui"
-version = "0.5.6"
+version = "0.5.7"
 dependencies = [
  "js-sys",
  "rf7-dsp",
@@ -235,7 +235,7 @@ dependencies = [
 
 [[package]]
 name = "rf7-voice"
-version = "0.5.6"
+version = "0.5.7"
 
 [[package]]
 name = "rustversion"
